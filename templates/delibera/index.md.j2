@@ -1,0 +1,24 @@
+{#- Fonte, elenco dei Capi con il numero di indicatori, sezioni pubblicate per intero. #}
+{% include "_testa.md.j2" %}
+
+# {{ data.source.title|testo }}
+
+Questa sezione riporta alla lettera due parti della {{ data.source.title|testo }}: per ogni indicatore, il punto della Misura che lo definisce, con le formule; e il testo integrale delle Misure elencate sotto.
+
+- Documento: {{ data.source.title|testo }}, versione {{ data.source.version }}
+- File: `{{ data.source.file }}`, [pubblicato dall'ART]({{ data.source.url }})
+- SHA-256 del file: `{{ data.source.sha256 }}`
+
+## Indicatori per Capo
+
+| Capo | Titolo | Indicatori |
+|------|--------|-----------:|
+{% for c in data.chapters %}
+| [{{ c.number }}](indicatori.md#{{ c.anchor }}) | {{ c.title|testo }} | {{ c.get("indicators", [])|length }} |
+{% endfor %}
+
+## Testo integrale
+
+{% for s in data.sections %}
+- [{{ s.level|capitalize }} {{ s.number }} – {{ s.title|testo }}](penali.md#{{ s.anchor }})
+{% endfor %}

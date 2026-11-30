@@ -1,0 +1,22 @@
+{#- Gli indicatori per Capo, nell'ordine della Delibera, con il testo del punto che li definisce. #}
+{% from "_blocchi.md.j2" import blocchi with context %}
+{% include "_testa.md.j2" %}
+
+# Indicatori
+
+Indicatori della {{ data.source.title|testo }}, per Capo. Per ogni indicatore: la Misura e il punto che lo definiscono e il testo del punto, alla lettera. Il codice è riportato solo quando la Delibera lo dà.
+
+{% for c in data.chapters %}
+## Capo {{ c.number }} – {{ c.title|testo }} {{ "{#" ~ c.anchor ~ "}" }}
+
+{% for i in c.get("indicators", []) %}
+### {{ i|titolo|testo }} {{ "{#" ~ (i|ancora) ~ "}" }}
+
+Riferimento: Misura {{ i.measure.number }}, {{ i.text.level }} {{ i.text.number }} · «{{ i.measure.title|testo }}»
+
+{{ blocchi(i.text.blocks, i.text.anchor) }}
+{% else %}
+Nessun indicatore in questo Capo.
+
+{% endfor %}
+{% endfor %}

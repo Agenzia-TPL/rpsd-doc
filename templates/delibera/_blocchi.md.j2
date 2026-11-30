@@ -1,0 +1,24 @@
+{#- Blocchi del testo della Delibera: paragrafi alla lettera e formule (design D3, D4).
+    L'ancora del punto va sul primo paragrafo; se il punto comincia con una formula,
+    su un elemento vuoto prima di essa, come le ancore delle formule. #}
+{% macro blocchi(blocks, anchor) %}
+{% for b in blocks %}
+{% if "formula" in b %}
+{% if loop.first %}
+<span id="{{ anchor }}"></span>
+
+{% endif %}
+<span id="{{ b.formula.anchor }}"></span>
+
+\[
+{{ b.formula.latex }}
+\]
+{% else %}
+{{ b.text|testo }}
+{% if loop.first %}
+{: #{{ anchor }} }
+{% endif %}
+{% endif %}
+
+{% endfor %}
+{% endmacro %}

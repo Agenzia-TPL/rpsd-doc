@@ -7,6 +7,12 @@
 
 ## 0. Cosa cambia
 
+### Pagine sulla Delibera generate (29 novembre 2026, change `add-delibera-pages`)
+
+- **Da redazionali a generate**: le pagine sulla Delibera ART 53/2024 vengono dal bundle `site.yaml` di `rpsd-tools doc-export generate`, committato in `data/normativa/art-delibera-53-2024/`, con i template di `templates/delibera/` eseguiti da `scripts/generate_delibera_pages.py` (decisione di Franco del 26–29/11/2026; §3, §4.2).
+- **Contenuto**: l'elenco dei 29 indicatori per Capo, ognuno con il punto della Misura che lo definisce e le formule, e il testo integrale della Misura 5 sulle penali, alla lettera. Livelli minimi, Piani e il resto della Delibera non sono pubblicati.
+- **Change 8 divisa**: catalogo delle definizioni e matrice restano alla change `add-indicator-catalog`.
+
 ### Release del sito (22 novembre 2026, change `add-site-releases`)
 
 - **Pubblicazione solo alle release**: il sito si pubblica al push di un tag annotato `vX.Y.Z` su `main`, non più a ogni merge (§2.3, §9).
@@ -158,7 +164,7 @@ Regola di base: **una pagina è o redazionale o generata, mai mista.** Le direct
 | Rapsodia (home, versioni), Architettura, Dashboard | Redazionale | — |
 | NeTEx / SIRI — introduzione, concetti, esempi commentati | Redazionale | — |
 | NeTEx / SIRI — pagine di frame e servizio, strutture comuni, enumerazioni, incongruenze (per versione di profilo, l'intera cartella) | Generata da XSD + note delle linee guida 5T, via bundle `site.yaml` | `rpsd-tools profile-docs` (bundle) + `scripts/generate_profile_pages.py` (template di rpsd-doc) |
-| Indicatori — delibera, CMQ, penali | Redazionale | — |
+| Indicatori — delibera: indicatori per Capo e Misura 5 sulle penali (`indicatori/delibera/`, l'intera cartella) | Generata dal testo della Delibera ART 53/2024, via bundle `site.yaml` | `rpsd-tools doc-export` (bundle) + `scripts/generate_delibera_pages.py` (template di rpsd-doc) |
 | Indicatori — catalogo definizioni | Generata dal config | `rpsd-tools` |
 | Modello dati | Pagina redazionale + link alla documentazione dbt | `dbt docs` (sito separato) |
 | Guida operativa | Redazionale | — |
@@ -317,7 +323,10 @@ La distinzione tra regole diagnostiche (qualità del dato, feedback al produttor
 
 ```
 indicatori/
-├── delibera/         # redazionale: delibera 53/2024, CMQ, livelli minimi e penali
+├── delibera/         # generata (bundle in data/normativa/art-delibera-53-2024/)
+│   ├── index.md      # fonte ed elenco dei Capi
+│   ├── indicatori.md # i 29 indicatori per Capo, con il testo della Misura
+│   └── penali.md     # Misura 5, criteri di applicazione delle penali
 ├── catalogo/
 │   ├── index.md      # riepilogo generato
 │   └── <codice>.md   # una pagina per indicatore, generata
@@ -453,11 +462,13 @@ rpsd-doc/
 ├── requirements.txt            # zensical e plugin, versioni bloccate
 ├── templates/                  # template Jinja usati da rpsd-tools doc-gen
 │   ├── profili/                # pagine dei profili, eseguiti da scripts/generate_profile_pages.py
+│   ├── delibera/               # pagine sulla Delibera, eseguiti da scripts/generate_delibera_pages.py
 │   ├── contratto/
 │   ├── regole/
 │   └── indicatori/
 ├── data/                       # bundle committati (input della generazione)
 │   ├── profili/<profilo>/<versione>/site.yaml   # bundle di rpsd-tools profile-docs
+│   ├── normativa/<fonte>/site.yaml              # bundle di rpsd-tools doc-export
 │   ├── catalogo/
 │   └── contratti/<id-contratto>/bundle.yaml
 ├── docs/
@@ -472,7 +483,7 @@ rpsd-doc/
 │   │   ├── index.md
 │   │   └── 1.0.5/              # GENERATO (bundle in data/profili/siri/1.0.5/)
 │   ├── indicatori/
-│   │   ├── delibera/           # redazionale
+│   │   ├── delibera/           # GENERATO (bundle in data/normativa/art-delibera-53-2024/)
 │   │   ├── catalogo/           # GENERATO
 │   │   └── matrice/            # GENERATO (index.md)
 │   ├── modello-dati/           # redazionale (→ link dbt docs)

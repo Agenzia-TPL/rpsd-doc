@@ -25,13 +25,16 @@ ART indicators and, in a later step, one section per service contract.
   version is a new folder, not an edit of the existing one.
 
 ## Hand-written vs generated
-- NEVER edit by hand: docs/indicatori/catalogo/, docs/indicatori/matrice/,
+- NEVER edit by hand: docs/indicatori/delibera/, docs/indicatori/catalogo/, docs/indicatori/matrice/,
   the profile version folders docs/netex/<version>/ and docs/siri/<version>/ and,
   once they exist (second step), each contract folder docs/contratti/<id>/ and
   docs/validazione/. They are produced from data files in data/ using templates/.
   Profile pages: bundle data/profili/<profile>/<version>/site.yaml from
   `rpsd-tools profile-docs generate`, rendered by
-  `python scripts/generate_profile_pages.py --all` (templates/profili/). The authoritative list is generated-paths.txt; commits
+  `python scripts/generate_profile_pages.py --all` (templates/profili/). Delibera pages: bundle
+  data/normativa/art-delibera-53-2024/site.yaml from `rpsd-tools doc-export generate` (rpsd-tools
+  main, no release needed), rendered by `python scripts/generate_delibera_pages.py --all`
+  (templates/delibera/). The authoritative list is generated-paths.txt; commits
   touching those paths must carry the trailer "Generato-da: rpsd-tools <version>"
   (checked in CI).
 - docs/contratti/index.md (contract list) is hand-written. docs/contratti/esempio/
@@ -50,7 +53,8 @@ ART indicators and, in a later step, one section per service contract.
 ## Source documents
 Not yet in the repo. Will be added under sources/ before content changes (5–9):
 Linee guida compilazione NeTEx IT v5.0.0, Linee guida compilazione SIRI IT v1.0.5,
-Delibera ART 53/2024 Allegato A, rapsodia-context.md.
+rapsodia-context.md. Delibera ART 53/2024 Allegato A: not in sources/; its text arrives
+as the doc-export bundle from rpsd-tools (PDF in rpsd-tools references/normativa/).
 
 ## Zensical
 - Use the zensical CLI only: `zensical serve`, `zensical build --strict`.

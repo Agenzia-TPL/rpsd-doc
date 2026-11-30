@@ -96,7 +96,8 @@ Secondo step, da non specificare ora: `contracts`, `validation-rules`, `restrict
 | 5c | `add-site-releases` | Release del sito: numerazione `X.Y.Z`, tag annotato `vX.Y.Z`, pubblicazione solo ai tag, pagina «Release del sito» con una riga per release; aggiunto il 22 novembre 2026 | `site-releases`, `site-platform`, `overview` |
 | 6 | `add-netex-profile-docs` | Solo la parte redazionale: «Informazioni generali» del NeTEx (introduzione, concetti, esempi commentati), fuori dalla cartella di versione. Le pagine per frame vengono dal change 5b | `profile-docs` |
 | 7 | `add-siri-profile-docs` | Solo la parte redazionale: «Informazioni generali» del SIRI (introduzione, concetti, esempi commentati), fuori dalla cartella di versione. Le pagine per servizio vengono dal change 5b | `profile-docs` |
-| 8 | `add-indicator-catalog` | Pagine sulla delibera, catalogo generato, matrice | `indicator-catalog` |
+| 8 | `add-delibera-pages` | Pagine sulla Delibera ART 53/2024 generate dal bundle di `rpsd-tools doc-export` con i template di rpsd-doc: indicatori per Capo con il testo della Misura e Misura 5 sulle penali; aggiunto il 29 novembre 2026 dividendo il change 8 | `indicator-catalog` |
+| 8b | `add-indicator-catalog` | Catalogo generato e matrice, dopo il change corrispondente in rpsd-tools | `indicator-catalog` |
 | 9 | `add-operational-guide` | Guida operativa e FAQ | `operational-guide` |
 
 Il change 1 è anche il punto di decisione sullo stack: se uno scenario di `site-platform` non è soddisfacibile con Zensical, si ferma tutto e si valuta il piano B prima dei change successivi.
@@ -412,11 +413,17 @@ The home page SHALL show the most recent entries of the site changelog after the
 ## ADDED Requirements
 
 ### Requirement: Regulatory background
-The site SHALL explain Delibera ART 53/2024, the minimum quality conditions and the mechanism of minimum levels and penalties, citing measure and paragraph numbers.
+The site SHALL publish the text of Delibera ART 53/2024, Allegato A, that defines each ART indicator and the full text of Measure 5 on penalties, citing measure and paragraph numbers.
 
 #### Scenario: Reader looks for the source of an indicator
-- **WHEN** a reader opens an indicator page
-- **THEN** the measure of the Delibera that defines it is cited
+- **WHEN** a reader opens the entry of an indicator in the list of indicators of the Delibera
+- **THEN** the entry cites the measure and the paragraph of the Delibera that define it, and shows the text of that paragraph
+
+#### Scenario: Reader looks for the penalty rules
+- **WHEN** a reader opens the page on penalties of the Delibera
+- **THEN** it shows Measure 5 «Criteri di applicazione delle penali» with all its paragraphs, from 1 to 9, in the order of the Delibera
+
+Adattato il 29 novembre 2026 (change `add-delibera-pages`): CMQ e livelli minimi non sono pubblicati, perché il bundle della Delibera contiene solo gli indicatori e la Misura 5 (decisione di Franco).
 
 ### Requirement: One page per indicator
 Each ART indicator SHALL have its own page with: short definition, regulatory reference, formal definition with formula, calculation and aggregation grain, partition, required data.
