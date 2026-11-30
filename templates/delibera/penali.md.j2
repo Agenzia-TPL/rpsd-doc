@@ -1,0 +1,23 @@
+{#- Sezioni della Delibera pubblicate per intero: oggi solo la Misura 5. #}
+{% from "_blocchi.md.j2" import blocchi with context %}
+{% include "_testa.md.j2" %}
+
+# Penali
+
+Testo integrale dalla {{ data.source.title|testo }}.
+
+{% macro sezione(s, depth) %}
+{% if s.get("title") %}
+{{ "#" * depth }} {{ s.level|capitalize }} {{ s.number }} – {{ s.title|testo }} {{ "{#" ~ s.anchor ~ "}" }}
+
+{{ blocchi(s.get("blocks", []), s.anchor) }}
+{% elif s.get("blocks") %}
+{{ blocchi(s.blocks, s.anchor) }}
+{% endif %}
+{% for x in s.get("sections", []) %}
+{{ sezione(x, depth + 1) }}
+{% endfor %}
+{% endmacro %}
+{% for s in data.sections %}
+{{ sezione(s, 2) }}
+{% endfor %}
