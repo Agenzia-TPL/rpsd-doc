@@ -160,15 +160,13 @@ Dist\_regolarii = numero di eventi\-distanziamento, nel mese i, che al momento d
 <span id="misura-11-punto-1-formula-2"></span>
 
 \[
-\begin{gathered} \mathit{Int} \cdot (1 - t) \le \mathit{Distanziamento\_reale} \le \mathit{Int} \cdot (1 + t) \\ 0{,}2\ \text{in caso di servizi su strada} \end{gathered}
+\mathit{Int} \cdot (1 - t) \le \mathit{Distanziamento\_reale} \le \mathit{Int} \cdot (1 + t)
 \]
-
-t = tolleranza pari a \{
 
 <span id="misura-11-punto-1-formula-3"></span>
 
 \[
-0{,}1\ \text{in caso di servizi di metropolitana}
+t = \text{tolleranza pari a } \begin{cases} 0{,}2 & \text{in caso di servizi su strada} \\ 0{,}1 & \text{in caso di servizi di metropolitana} \end{cases}
 \]
 
 Dist\_controllatii = numero di eventi\-distanziamento, nel mese i, oggetto di verifica. l’EA definisce per ogni linea l’insieme delle corse da verificare e le località di rilevazione attraverso i seguenti criteri:
@@ -205,15 +203,7 @@ ii. per i servizi afferenti alle altre partizioni territoriali: oltre al capolin
 <span id="misura-12-punto-1-formula-2"></span>
 
 \[
-5\ \text{minuti, per i servizi urbani}
-\]
-
-soglia temporale 𝑠=\{ ;
-
-<span id="misura-12-punto-1-formula-3"></span>
-
-\[
-10\ \text{minuti, per i servizi di altre partizioni territoriali}
+\text{soglia temporale } s = \begin{cases} 5\ \text{minuti, per i servizi urbani} \\ 10\ \text{minuti, per i servizi di altre partizioni territoriali} \end{cases};
 \]
 
 Corse esercitei = numero delle corse effettivamente erogate nel mese i, al netto delle corse soppresse o parzialmente soppresse; contribuiscono all’insieme delle corse di cui all’indicatore:

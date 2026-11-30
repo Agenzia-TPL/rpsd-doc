@@ -172,11 +172,10 @@ chapters:
       - text: 'Dist_regolarii = numero di eventi-distanziamento, nel mese i, che al momento di verifica presentano un valore di Distanziamento reale (espresso in secondi), tra due corse consecutive, contenuto in un intervallo pari all’intertempo Int (espresso in secondi) previsto dal PdE corretto di una tolleranza t tale per cui:'
       - formula:
           anchor: misura-11-punto-1-formula-2
-          latex: \begin{gathered} \mathit{Int} \cdot (1 - t) \le \mathit{Distanziamento\_reale} \le \mathit{Int} \cdot (1 + t) \\ 0{,}2\ \text{in caso di servizi su strada} \end{gathered}
-      - text: t = tolleranza pari a {
+          latex: \mathit{Int} \cdot (1 - t) \le \mathit{Distanziamento\_reale} \le \mathit{Int} \cdot (1 + t)
       - formula:
           anchor: misura-11-punto-1-formula-3
-          latex: 0{,}1\ \text{in caso di servizi di metropolitana}
+          latex: t = \text{tolleranza pari a } \begin{cases} 0{,}2 & \text{in caso di servizi su strada} \\ 0{,}1 & \text{in caso di servizi di metropolitana} \end{cases}
       - text: 'Dist_controllatii = numero di eventi-distanziamento, nel mese i, oggetto di verifica. l’EA definisce per ogni linea l’insieme delle corse da verificare e le località di rilevazione attraverso i seguenti criteri:'
       - text: 'a) per quanto riguarda le corse da verificare:'
       - text: i. sono considerate oggetto di verifica, indipendentemente dalla tipologia di trasporto utilizzata, tutte le corse per le quali è garantito il monitoraggio puntuale e automatico tramite apparati di bordo (ad es. AVM) o tramite infrastruttura a terra (ad es. nel caso delle metropolitane) che consentano di apprezzare il distanziamento temporale delle diverse corse;
@@ -205,11 +204,7 @@ chapters:
       - text: 'ii. per i servizi afferenti alle altre partizioni territoriali: oltre al capolinea, l’EA definisce nel CdS eventuali ulteriori fermate intermedie rilevanti, nelle quali verificare i tempi di arrivo delle corse, in considerazione della classificazione e dell’importanza delle fermate/stazioni, tenendo conto dei criteri di gerarchizzazione di cui alla Misura 3, punto 3;'
       - formula:
           anchor: misura-12-punto-1-formula-2
-          latex: 5\ \text{minuti, per i servizi urbani}
-      - text: soglia temporale 𝑠={ ;
-      - formula:
-          anchor: misura-12-punto-1-formula-3
-          latex: 10\ \text{minuti, per i servizi di altre partizioni territoriali}
+          latex: \text{soglia temporale } s = \begin{cases} 5\ \text{minuti, per i servizi urbani} \\ 10\ \text{minuti, per i servizi di altre partizioni territoriali} \end{cases};
       - text: 'Corse esercitei = numero delle corse effettivamente erogate nel mese i, al netto delle corse soppresse o parzialmente soppresse; contribuiscono all’insieme delle corse di cui all’indicatore:'
       - text: iii. tutte le corse per le quali è garantito il monitoraggio puntuale e automatico tramite apparati di bordo (ad es. AVM) o tramite infrastruttura a terra (ad es. nel caso delle metropolitane) che consentano di apprezzare i tempi di arrivo, nelle località di rilevazione, delle diverse corse;
       - text: iv. un campione, da definire a cura dell’EA, delle corse effettuate con materiale rotabile privo di apparati di monitoraggio automatico della flotta. In tal caso, il campione dovrà consentire di monitorare le corse afferenti ai servizi come descritti al successivo punto 2.
