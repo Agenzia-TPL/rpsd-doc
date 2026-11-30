@@ -2,7 +2,7 @@
 
 ## Why
 
-La sezione Indicatori è ancora un segnaposto. rpsd-tools ora estrae alla lettera dal PDF della Delibera ART 53/2024, Allegato A, l'elenco dei 29 indicatori e la Misura 5 sulle penali, con ancore stabili e le 34 formule trascritte in LaTeX e confermate da Franco (29/11/2026). Queste pagine si possono quindi pubblicare come contenuto generato, con lo stesso schema dei profili: i dati vengono da rpsd-tools, i template stanno in rpsd-doc. Fonte: `openspec/brief-pagine-delibera-da-rpsd-tools.md`.
+La sezione Indicatori è ancora un segnaposto. rpsd-tools ora estrae alla lettera dal PDF della Delibera ART 53/2024, Allegato A, l'elenco dei 29 indicatori e la Misura 5 sulle penali, con ancore stabili e le formule trascritte in LaTeX e confermate da Franco (29/11/2026; 33 dopo la correzione delle graffe del 01/12/2026). Queste pagine si possono quindi pubblicare come contenuto generato, con lo stesso schema dei profili: i dati vengono da rpsd-tools, i template stanno in rpsd-doc. Fonte: `openspec/brief-pagine-delibera-da-rpsd-tools.md`.
 
 ## What Changes
 

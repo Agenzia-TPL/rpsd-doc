@@ -4,7 +4,7 @@
 
 - Le pagine dei profili seguono già lo schema bundle → template: `data/profili/<profilo>/<versione>/site.yaml`, `scripts/generate_profile_pages.py`, `templates/profili/`, `--check` in `pr.yml`, test con bundle minimo in `scripts/test_generate_profile_pages.py`. Questa change ripete lo schema per la Delibera.
 - Bundle (rpsd-tools `main`, merge `33bebaa`, rigenerato in prova il 29/11/2026, sha256 `34d06187…fe188f1`): `generator`, `source`, `chapters` (11 Capi; i Capi IX e XI non hanno la chiave `indicators`: il brief citava solo il IX, ma il totale di 29 indicatori torna), `sections` (solo `misura-5`, punti 1–9 come `sections` annidate senza titolo). Un blocco è `{text}` oppure `{formula: {anchor, latex}}`.
-- Formule: 34 in tutto, 30 nei `text.blocks` degli indicatori e 4 nella Misura 5. La lista `formulas` di un indicatore è un sottoinsieme delle formule del suo testo: per Regolarità e Puntualità il punto contiene tre formule e `formulas` ne cita una. Nessuna ancora di punto o di formula si ripete fra indicatori.
+- Formule: 33 in tutto, 29 nei `text.blocks` degli indicatori e 4 nella Misura 5 (bundle da rpsd-tools `main` `1c77e01`, 01/12/2026: le graffe di t in Regolarità e di s in Puntualità sono ora un solo blocco `\begin{cases}`, come Kx nella Misura 5; prima erano 34 formule con paragrafi spezzati). La lista `formulas` di un indicatore è un sottoinsieme delle formule del suo testo: per Regolarità il punto contiene tre formule, per Puntualità due, e `formulas` ne cita una. Nessuna ancora di punto o di formula si ripete fra indicatori.
 - `mkdocs.yml` ha `attr_list`, `md_in_html`, `toc`, `pymdownx.arithmatex` (generic) e MathJax 3 con `\[ \]` per i blocchi (`docs/assets/javascripts/mathjax.js`).
 - `scripts/check_conventions.py` applica G1–G4 ai percorsi di `generated-paths.txt` e S1 (sigle del glossario linkate) a tutte le pagine; oggi il glossario non ha sigle.
 - Il link al PDF dell'ART arriva in `source` dal bundle (decisione di Franco del 29/11/2026). Il nome della chiave lo sceglie rpsd-tools; qui si assume `source.url`.
@@ -54,7 +54,7 @@ Le formule si scrivono come blocco `\[` / LaTeX / `\]` separato da righe vuote, 
 ### D5. Verifica sull'HTML costruito
 Il test `scripts/test_generate_delibera_pages.py` fa due cose:
 1. su un bundle minimo: struttura delle pagine, ancore, escape dei casi del brief (`14.`, `a)`, `i.`, `_`, `*`, `<`, `>`), Capo senza indicatori, ripetibilità della generazione;
-2. sul sito costruito con il bundle vero: per ognuno dei paragrafi, il testo del `<p>` corrispondente (tag tolti, entità risolte) coincide con il blocco del bundle; per ognuna delle 34 formule c'è un elemento `arithmatex` con il LaTeX del bundle e l'ancora esiste.
+2. sul sito costruito con il bundle vero: per ognuno dei paragrafi, il testo del `<p>` corrispondente (tag tolti, entità risolte) coincide con il blocco del bundle; per ognuna delle 33 formule c'è un elemento `arithmatex` con il LaTeX del bundle e l'ancora esiste.
 
 La parte 2 gira in CI dopo `zensical build --strict`, nel job che ha già il sito.
 

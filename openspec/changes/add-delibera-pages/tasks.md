@@ -21,9 +21,9 @@ Nessun task fa push, apre PR o tocca le impostazioni GitHub senza l'approvazione
 ## 3. Bundle da rpsd-tools e pagine
 
 - [x] 3.1 Chiedere a Franco la modifica in rpsd-tools che aggiunge l'URL del PDF dell'ART al bundle `doc-site` e aspettare che sia su `main`. Verifica: il bundle generato da `main` ha l'URL in `source` e `generator` è ancora `rpsd-tools 0.8.0`. Se il nome della chiave non è `source.url`, adeguare `index.md.j2` e il bundle minimo dei test.
-- [x] 3.2 Generare il bundle due volte da `main` di rpsd-tools in due cartelle dello scratchpad (`uv sync --all-packages`, `uv run rpsd-tools doc-export generate sources/art-delibera-53-2024 --out …`) e copiarlo in `data/normativa/art-delibera-53-2024/site.yaml` (D6). Verifica: `cmp` fra le due generazioni non trova differenze, il file comincia con `# GENERATED — DO NOT EDIT`, ci sono 11 Capi, 29 indicatori e 34 formule.
+- [x] 3.2 Generare il bundle due volte da `main` di rpsd-tools in due cartelle dello scratchpad (`uv sync --all-packages`, `uv run rpsd-tools doc-export generate sources/art-delibera-53-2024 --out …`) e copiarlo in `data/normativa/art-delibera-53-2024/site.yaml` (D6). Verifica: `cmp` fra le due generazioni non trova differenze, il file comincia con `# GENERATED — DO NOT EDIT`, ci sono 11 Capi, 29 indicatori e 33 formule.
 - [x] 3.3 Generare le pagine con `python scripts/generate_delibera_pages.py --all`. Verifica: `--all --check` passa e `docs/indicatori/delibera/` contiene solo `.nav.yml`, `index.md`, `indicatori.md`, `penali.md`.
-- [x] 3.4 Eseguire `zensical build --strict` e la parte 2 del test (D5.2). Verifica: ogni paragrafo reso coincide con il bundle, le 34 formule sono elementi `arithmatex` con il LaTeX del bundle, tutte le ancore di indicatori, punti e formule esistono nell'HTML.
+- [x] 3.4 Eseguire `zensical build --strict` e la parte 2 del test (D5.2). Verifica: ogni paragrafo reso coincide con il bundle, le 33 formule sono elementi `arithmatex` con il LaTeX del bundle, tutte le ancore di indicatori, punti e formule esistono nell'HTML.
 - [x] 3.5 Fare il commit di bundle e pagine con il trailer `Generato-da: rpsd-tools 0.8.0` e lo sha256 del bundle nel messaggio, senza attribuzioni AI (D6). Verifica: `python scripts/check_conventions.py --commits origin/main` passa.
 
 ## 4. Verifica finale
