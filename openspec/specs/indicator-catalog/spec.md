@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the pages of the Indicatori section that document the ART quality indicators: the text of Delibera ART 53/2024 on the indicators and penalties, and later the catalog of definitions and the indicator × dataset matrix.
+Defines the pages of the Indicatori section that publish the text of Delibera ART 53/2024 on the indicators and penalties. Rapsodia's own indicators, with their definitions, data and contract values, are documented in the pages of each contract, not in this capability.
 
 ## Requirements
 

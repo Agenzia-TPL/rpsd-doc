@@ -75,7 +75,7 @@ rules:
 | `profile-versioning` | Versioni dei profili NeTEx/SIRI per percorso |
 | `profile-docs` | Struttura e template delle pagine di profilo (frame NeTEx, servizi SIRI) |
 | `overview` | Home con il progetto, release del sito, architettura, modello dati con link alla documentazione dbt |
-| `indicator-catalog` | Delibera, catalogo delle definizioni ART, matrice indicatori × dataset |
+| `indicator-catalog` | Pagine sulla Delibera ART 53/2024: indicatori per Capo e Misura 5 sulle penali |
 | `operational-guide` | Guida per Aziende e Agenzie, funzionamento della validazione, FAQ, glossario |
 | `site-releases` | Numerazione delle release del sito, tag di release, corrispondenza con la pagina «Release del sito» |
 
@@ -96,8 +96,8 @@ Secondo step, da non specificare ora: `contracts`, `validation-rules`, `restrict
 | 5c | `add-site-releases` | Release del sito: numerazione `X.Y.Z`, tag annotato `vX.Y.Z`, pubblicazione solo ai tag, pagina «Release del sito» con una riga per release; aggiunto il 22 novembre 2026 | `site-releases`, `site-platform`, `overview` |
 | 6 | `add-netex-profile-docs` | Solo la parte redazionale: «Informazioni generali» del NeTEx (introduzione, concetti, esempi commentati), fuori dalla cartella di versione. Le pagine per frame vengono dal change 5b | `profile-docs` |
 | 7 | `add-siri-profile-docs` | Solo la parte redazionale: «Informazioni generali» del SIRI (introduzione, concetti, esempi commentati), fuori dalla cartella di versione. Le pagine per servizio vengono dal change 5b | `profile-docs` |
-| 8 | `add-delibera-pages` | Pagine sulla Delibera ART 53/2024 generate dal bundle di `rpsd-tools doc-export` con i template di rpsd-doc: indicatori per Capo con il testo della Misura e Misura 5 sulle penali; aggiunto il 29 novembre 2026 dividendo il change 8 | `indicator-catalog` |
-| 8b | `add-indicator-catalog` | Catalogo generato e matrice, dopo il change corrispondente in rpsd-tools | `indicator-catalog` |
+| 8 | `add-delibera-pages` | Pagine sulla Delibera ART 53/2024 generate dal bundle di `rpsd-tools doc-export` con i template di rpsd-doc: indicatori per Capo con il testo della Misura e Misura 5 sulle penali; aggiunto il 29 novembre 2026 | `indicator-catalog` |
+| 8b | ~~`add-indicator-catalog`~~ | ~~Catalogo generato e matrice~~ — tolta il 1° dicembre 2026: gli indicatori di Rapsodia stanno nelle pagine di contratto (secondo step), decisione di Franco (change `drop-general-indicator-catalog`) | — |
 | 9 | `add-operational-guide` | Guida operativa e FAQ | `operational-guide` |
 
 Il change 1 è anche il punto di decisione sullo stack: se uno scenario di `site-platform` non è soddisfacibile con Zensical, si ferma tutto e si valuta il piano B prima dei change successivi.
@@ -425,33 +425,7 @@ The site SHALL publish the text of Delibera ART 53/2024, Allegato A, that define
 
 Adattato il 29 novembre 2026 (change `add-delibera-pages`): CMQ e livelli minimi non sono pubblicati, perché il bundle della Delibera contiene solo gli indicatori e la Misura 5 (decisione di Franco).
 
-### Requirement: One page per indicator
-Each ART indicator SHALL have its own page with: short definition, regulatory reference, formal definition with formula, calculation and aggregation grain, partition, required data.
-
-#### Scenario: Aggregation grain
-- **WHEN** an indicator is aggregated in two stages
-- **THEN** the page states both the calculation grain and the aggregation rule explicitly
-
-### Requirement: Contract-agnostic definitions
-Indicator pages in the general catalog SHALL NOT contain numeric thresholds, penalty amounts or references to the annexes of a specific tender.
-
-#### Scenario: Threshold defined by the contract
-- **WHEN** an indicator's minimum level is set by each contract
-- **THEN** the page says that the level is defined per contract and gives no number
-
-### Requirement: Generated catalog
-Indicator catalog pages and the catalog summary SHALL be generated from a data file committed in the repository, and the pages SHALL match that file.
-
-#### Scenario: Data file changes
-- **WHEN** the committed data file changes and the pages are regenerated
-- **THEN** the page diff corresponds to the data diff and nothing else
-
-### Requirement: Indicator to data matrix
-The site SHALL provide a matrix showing, for each indicator, which datasets it depends on.
-
-#### Scenario: Reader checks dependencies
-- **WHEN** a reader opens the matrix
-- **THEN** each indicator row shows, per dataset, whether it is required, optional or not applicable, and links to the indicator page
+Requisiti «One page per indicator», «Contract-agnostic definitions», «Generated catalog» e «Indicator to data matrix» tolti il 1° dicembre 2026 (change `drop-general-indicator-catalog`, decisione di Franco): non c'è un catalogo generale degli indicatori. Definizione, grana e aggregazione, partizione, dati richiesti e matrice indicatori × dataset passano alle pagine di ogni contratto, da specificare nel secondo step con la capability `contracts`.
 
 
 ### 4.8 `operational-guide`
@@ -536,6 +510,6 @@ A release SHALL be published only from an annotated tag vX.Y.Z on a commit of th
 - **Change 4**: granularità delle cartelle di versione (ogni versione adottata da un contratto, o solo major/minor).
 - **Change 5**: documentazione dbt pubblica sotto lo stesso dominio o ad accesso controllato.
 - **Change 6–7**: ~~confine tra pagine generate e contenuto redazionale~~ deciso il 16/11/2026: la cartella di versione è tutta generata (change 5b, con il requisito *Generated profile pages*); la parte redazionale sta fuori. Per metterla in `docs/<profilo>/` va allentata la regola V2 di `scripts/check_versions.py`, che oggi ammette fuori dalle cartelle di versione solo `index.md`.
-- **Change 8**: origine del file dati del catalogo indicatori finché il config non è consolidato (export del catalogo attuale o file del pilot).
+- **Change 8**: ~~origine del file dati del catalogo indicatori finché il config non è consolidato (export del catalogo attuale o file del pilot)~~ non serve più: catalogo generale tolto il 1° dicembre 2026.
 - **Change 9** (o comunque quando ogni sezione con `"*"` nel proprio `.nav.yml` ha almeno una pagina oltre a `index.md`): riportare `logs.no_matches` di `awesome-nav` da `info` a `warning` in `mkdocs.yml`, così un pattern senza corrispondenze torna a bloccare il build strict. Impostato a `info` nel change 2 perché le sezioni segnaposto non hanno altre pagine.
 - **Contratto della consegna di aprile 2027**: non coperto da questo seed; se va documentato prima del consolidamento del config serve un change dedicato.
