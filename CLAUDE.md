@@ -25,7 +25,7 @@ ART indicators and, in a later step, one section per service contract.
   version is a new folder, not an edit of the existing one.
 
 ## Hand-written vs generated
-- NEVER edit by hand: docs/indicatori/delibera/, docs/indicatori/catalogo/, docs/indicatori/matrice/,
+- NEVER edit by hand: docs/indicatori/delibera/,
   the profile version folders docs/netex/<version>/ and docs/siri/<version>/ and,
   once they exist (second step), each contract folder docs/contratti/<id>/ and
   docs/validazione/. They are produced from data files in data/ using templates/.

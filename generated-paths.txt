@@ -5,8 +5,6 @@
 # "*" vale un solo segmento di percorso. Una riga con "!" dichiara un segnaposto
 # scritto a mano dentro un percorso generato (regola G4).
 docs/indicatori/delibera/    # pagine sulla Delibera ART 53/2024, dal bundle in data/normativa/art-delibera-53-2024/
-docs/indicatori/catalogo/
-docs/indicatori/matrice/
 docs/contratti/*/    # ogni cartella di contratto; docs/contratti/index.md è redazionale
 !docs/contratti/esempio/    # segnaposto: da togliere col primo contratto generato
 docs/validazione/    # secondo step, solo ipotesi B (catalogo generale delle regole)

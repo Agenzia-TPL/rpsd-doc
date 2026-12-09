@@ -7,6 +7,12 @@
 
 ## 0. Cosa cambia
 
+### Indicatori nei contratti (1 dicembre 2026, change `drop-general-indicator-catalog`)
+
+- **Niente catalogo generale degli indicatori né matrice generale** (decisione di Franco del 01/12/2026): gli indicatori che Rapsodia calcola sono documentati nelle pagine di ogni contratto, con la definizione completa dal config e i valori del contratto (§5.4, §5.5). La sezione Indicatori pubblica il testo della Delibera ART 53/2024 (§4.2).
+- **Motivo**: il catalogo del config del pilot viene da una sola gara e il suo indicatore principale (FID) è di contratto; per i 29 indicatori della Delibera non c'è una fonte pubblicabile di grana, partizione e dati richiesti. Un catalogo generale si potrà estrarre quando ci saranno almeno due contratti, dalle parti che hanno in comune.
+- **Toccati**: §3 (origini e bundle), §4.2 (sezione Indicatori, scheda della regola), §5.4 (matrice indicatori × dataset nel contratto), §5.5, §6, §7, §8, §9, §10 (decisioni 5 e 7), §11. La change 8b del seed (`add-indicator-catalog`) è tolta.
+
 ### Pagine sulla Delibera generate (29 novembre 2026, change `add-delibera-pages`)
 
 - **Da redazionali a generate**: le pagine sulla Delibera ART 53/2024 vengono dal bundle `site.yaml` di `rpsd-tools doc-export generate`, committato in `data/normativa/art-delibera-53-2024/`, con i template di `templates/delibera/` eseguiti da `scripts/generate_delibera_pages.py` (decisione di Franco del 26–29/11/2026; §3, §4.2).
@@ -165,7 +171,6 @@ Regola di base: **una pagina è o redazionale o generata, mai mista.** Le direct
 | NeTEx / SIRI — introduzione, concetti, esempi commentati | Redazionale | — |
 | NeTEx / SIRI — pagine di frame e servizio, strutture comuni, enumerazioni, incongruenze (per versione di profilo, l'intera cartella) | Generata da XSD + note delle linee guida 5T, via bundle `site.yaml` | `rpsd-tools profile-docs` (bundle) + `scripts/generate_profile_pages.py` (template di rpsd-doc) |
 | Indicatori — delibera: indicatori per Capo e Misura 5 sulle penali (`indicatori/delibera/`, l'intera cartella) | Generata dal testo della Delibera ART 53/2024, via bundle `site.yaml` | `rpsd-tools doc-export` (bundle) + `scripts/generate_delibera_pages.py` (template di rpsd-doc) |
-| Indicatori — catalogo definizioni | Generata dal config | `rpsd-tools` |
 | Modello dati | Pagina redazionale + link alla documentazione dbt | `dbt docs` (sito separato) |
 | Guida operativa | Redazionale | — |
 | Contratti — tutto (secondo step) | Generata dal config | `rpsd-tools` |
@@ -233,7 +238,7 @@ indicatori:
 changelog: [{versione, data, modifiche}]
 ```
 
-Catalogo regole e catalogo indicatori (definizioni generali) arrivano con un bundle analogo, non legato a un contratto.
+Il catalogo delle regole (ipotesi B) arriva con un bundle analogo, non legato a un contratto.
 
 
 ## 4. Struttura del sito
@@ -279,7 +284,7 @@ siri/
 
 Rispetto alla v0.1:
 
-- **escono** le sezioni "Strutture per indicatori ART" (`netex/art/`, `siri/art/`): il legame struttura → indicatore è espresso dalla matrice indicatori × dataset e, nel secondo step, dai requisiti dati del contratto;
+- **escono** le sezioni "Strutture per indicatori ART" (`netex/art/`, `siri/art/`): il legame struttura → indicatore è espresso, nel secondo step, dai requisiti dati del contratto e dalla sua matrice indicatori × dataset (§5.4);
 - **esce** la sezione "Validazione" descrittiva per profilo: nel primo step resta una pagina redazionale nella guida operativa su come funziona la validazione (livelli, severità, esiti).
 
 **Regole di validazione — collocazione da decidere dopo il consolidamento del config.** Due ipotesi:
@@ -314,12 +319,12 @@ Scheda di una regola (una sezione con anchor per regola, es. `validazione/netex/
 | Descrizione | Cosa deve essere vero |
 | Parametri | Nome, significato, valore di default (i valori per contratto stanno nel contratto) |
 | Implementazione | XPath · SQL · Python |
-| Indicatori dipendenti | Link al catalogo indicatori |
+| Indicatori dipendenti | Codici degli indicatori che ne dipendono (le schede degli indicatori stanno nei contratti) |
 | Esempio | Frammento conforme e non conforme |
 
 La distinzione tra regole diagnostiche (qualità del dato, feedback al produttore) e regole bloccanti di contratto è spiegata in `index.md`; la severità effettiva è un attributo dell'attivazione sul contratto.
 
-**Indicatori** — la definizione ART, valida per tutti i contratti.
+**Indicatori** — il testo della Delibera ART 53/2024, valido per tutti i contratti.
 
 ```
 indicatori/
@@ -327,15 +332,10 @@ indicatori/
 │   ├── index.md      # fonte ed elenco dei Capi
 │   ├── indicatori.md # i 29 indicatori per Capo, con il testo della Misura
 │   └── penali.md     # Misura 5, criteri di applicazione delle penali
-├── catalogo/
-│   ├── index.md      # riepilogo generato
-│   └── <codice>.md   # una pagina per indicatore, generata
-└── matrice/          # indicatori × dataset, generata (index.md, URL /indicatori/matrice/)
+└── index.md          # redazionale: cosa c'è nella sezione e dove stanno gli indicatori dei contratti
 ```
 
-La pagina di indicatore generale segue il template v0.1 con due vincoli, coerenti con il catalogo: **nessuna soglia numerica e nessun riferimento ad allegati di gara** (solo normativa valida per tutti i contratti, es. delibera ART 53/2024); granularità di calcolo e di aggregazione sempre dichiarate. In fondo, blocco generato "Contratti che applicano questo indicatore" (vedi §7 per il vincolo sui contratti riservati).
-
-Da decidere: se pubblicare anche gli indicatori base e quelli di qualità/trasmissione del catalogo, o solo gli indicatori ART.
+Non c'è un catalogo generale degli indicatori né una matrice generale (decisione del 01/12/2026, §0): ogni indicatore che Rapsodia calcola ha la sua scheda nel contratto che lo applica (§5.5).
 
 **Guida operativa** — resta generale: processo end-to-end, modalità di trasmissione, formati accettati, risoluzione problemi, guida per le Agenzie, FAQ. **Escono** `frequenze.md` e `checklist.md`: frequenze e requisiti sono per contratto e sono generati nella sezione Contratti.
 
@@ -402,7 +402,7 @@ contratti/
 
 ### 5.4 Input: `dati/`
 
-`dati/index.md` è il data contract leggibile: quali dataset, in quale versione di profilo, con quale frequenza e modalità di trasmissione, e la gerarchia tra i flussi come definita per quel contratto. Sostituisce `frequenze.md` della v0.1.
+`dati/index.md` è il data contract leggibile: quali dataset, in quale versione di profilo, con quale frequenza e modalità di trasmissione, e la gerarchia tra i flussi come definita per quel contratto. Sostituisce `frequenze.md` della v0.1. Contiene anche la matrice indicatori del contratto × dataset (richiesto o no), con il link alla scheda di ogni indicatore.
 
 Le pagine per dataset elencano le **regole attive**, raggruppate per struttura (frame NeTEx, entità SIRI):
 
@@ -425,7 +425,7 @@ Le regole bloccanti la cui violazione impedisce il calcolo di un indicatore sono
 > Riquadro: versione config, decorrenza
 
 ## Definizione
-Sintesi + link alla definizione ART nel catalogo generale.
+Definizione completa dal config (descrizione, formula, dataset, dimensioni, aggregazione), con il link al punto della Delibera da cui l'indicatore deriva, se c'è. Campi e schema: decisione aperta 2b.
 
 ## Applicazione nel contratto
 Formula con i parametri del contratto risolti.
@@ -445,7 +445,7 @@ Presente solo se esistono. Cosa cambia, perché, con quale effetto sul valore.
 Dataset e regole da cui dipende, con link a dati/ dello stesso contratto.
 ```
 
-La sezione "Scostamenti" è il punto qualificante: è qui che un indicatore "definito a partire dalla definizione ART" diventa specifico del contratto in modo dichiarato e tracciabile. La definizione generale non viene mai modificata per accogliere il caso di un contratto.
+La sezione "Scostamenti" è il punto qualificante: è qui che un indicatore "definito a partire dalla definizione ART" diventa specifico del contratto in modo dichiarato e tracciabile. Il testo della Delibera, pubblicato nella parte generale, non viene mai adattato al caso di un contratto.
 
 ### 5.6 Documenti e changelog
 
@@ -469,7 +469,6 @@ rpsd-doc/
 ├── data/                       # bundle committati (input della generazione)
 │   ├── profili/<profilo>/<versione>/site.yaml   # bundle di rpsd-tools profile-docs
 │   ├── normativa/<fonte>/site.yaml              # bundle di rpsd-tools doc-export
-│   ├── catalogo/
 │   └── contratti/<id-contratto>/bundle.yaml
 ├── docs/
 │   ├── .nav.yml
@@ -483,9 +482,8 @@ rpsd-doc/
 │   │   ├── index.md
 │   │   └── 1.0.5/              # GENERATO (bundle in data/profili/siri/1.0.5/)
 │   ├── indicatori/
-│   │   ├── delibera/           # GENERATO (bundle in data/normativa/art-delibera-53-2024/)
-│   │   ├── catalogo/           # GENERATO
-│   │   └── matrice/            # GENERATO (index.md)
+│   │   ├── index.md            # redazionale
+│   │   └── delibera/           # GENERATO (bundle in data/normativa/art-delibera-53-2024/)
 │   ├── modello-dati/           # redazionale (→ link dbt docs)
 │   ├── dashboard/              # redazionale
 │   ├── guida/                  # redazionale, compreso il glossario
@@ -507,7 +505,7 @@ rpsd-doc/
 Un sito statico su GitHub Pages non offre controllo di accesso per pagina, e il contenuto di un contratto riservato non deve comparire né nel sito né nel repository pubblico. La soluzione va definita, ma la struttura deve già permetterla. Vincoli da rispettare da subito:
 
 1. **Cartella di contratto autosufficiente**: tutto ciò che riguarda un contratto sta sotto `contratti/<id>/` e nel suo bundle.
-2. **Nessun link scritto a mano dalla parte generale a un contratto.** I soli rimandi generale → contratto sono blocchi generati ("Contratti che applicano questo indicatore"), che `doc-gen` filtra in base alla visibilità. I link contratto → generale sono liberi.
+2. **Nessun link scritto a mano dalla parte generale a un contratto.** I soli rimandi generale → contratto sono blocchi generati, che `doc-gen` filtra in base alla visibilità. I link contratto → generale sono liberi.
 3. **`visibilita` è un attributo del contratto nel config**; `doc-gen` produce separatamente l'insieme pubblico e quello riservato.
 
 Ipotesi per il secondo step, da valutare: repository privato con i soli contratti riservati, build che unisce parte generale pubblica e contratti riservati, pubblicazione su un host con autenticazione (l'infrastruttura di progetto prevede già Keycloak come IAM).
@@ -518,7 +516,7 @@ Ipotesi per il secondo step, da valutare: repository privato con i soli contratt
 Restano valide quelle della v0.1 (tono tecnico ma accessibile, termini dello standard in inglese, massimo 1500 parole per pagina, admonition con significato fisso, XML sempre annotato, glossario linkabile). Si aggiungono:
 
 - **ID stabili come anchor e come URL**: ID regola, codice indicatore, id contratto non si rinominano; se necessario si usa `redirects`. Fanno eccezione le pagine pubblicate solo come segnaposto («Sezione in preparazione»): finché non hanno contenuto si possono togliere o spostare senza redirect.
-- **Il contratto rimanda, non copia**: le pagine di contratto riportano i valori risolti e linkano la definizione generale.
+- **Il contratto rimanda, non copia, ciò che è generale** (profili, testo della Delibera, regole del catalogo generale nell'ipotesi B): le pagine di contratto riportano i valori risolti e linkano la parte generale. Gli indicatori non hanno una parte generale oltre alla Delibera: la loro definizione sta nel contratto (§5.5).
 - **Normativa generale nella parte generale, allegati di gara nel contratto.**
 - **Pagine generate riconoscibili**: riquadro di testata con versione config e decorrenza; front matter `generato: true`.
 - **Tag** generati per dataset e per codice indicatore, per la navigazione trasversale.
@@ -538,7 +536,7 @@ Allineato alle scadenze di progetto (config con pilot a fine novembre 2026, part
 *Fase 1 — Contenuti (dicembre 2026–marzo 2027)*
 4. Rapsodia (home, versioni), Architettura, Modello dati con link alla documentazione dbt, Dashboard.
 5. NeTEx e SIRI: introduzione, concetti, pagine di frame e servizio, esempi.
-6. Indicatori: pagine sulla delibera, catalogo delle definizioni, matrice.
+6. Indicatori: pagine sulla delibera.
 7. Guida operativa, incluso il funzionamento della validazione.
 
 *Fase 2 — Verso il collaudo (aprile 2027)*
@@ -566,9 +564,9 @@ Allineato alle scadenze di progetto (config con pilot a fine novembre 2026, part
 | 2e | Granularità delle cartelle di versione dei profili (ogni versione adottata da un contratto, o solo major/minor) | Franco |
 | 3 | Template in `rpsd-doc` e motore in `rpsd-tools`, oppure tutto in `rpsd-tools` — per i profili deciso il 16/11/2026: template e motore in rpsd-doc, bundle da rpsd-tools | Franco |
 | 4 | Confine tra pagine generate e contenuto redazionale dei profili — deciso il 16/11/2026: cartella di versione tutta generata, parte redazionale fuori | Franco |
-| 5 | Pubblicare indicatori base e di qualità/trasmissione, o solo ART | Franco, responsabile |
+| 5 | ~~Pubblicare indicatori base e di qualità/trasmissione, o solo ART~~ chiusa il 01/12/2026: niente catalogo generale, gli indicatori stanno nei contratti | Franco, responsabile |
 | 6 | Quali documenti contrattuali sono pubblicabili come file e quali solo citati | Agenzia |
-| 7 | Formule nelle pagine di contratto: con parametri risolti (proposta) o solo rimando alla definizione generale | Franco |
+| 7 | Formule nelle pagine di contratto: con parametri risolti (proposta) o in altra forma; il rimando a una definizione generale non c'è più (01/12/2026) | Franco |
 | 8 | Soluzione di hosting per i contratti riservati | — |
 
 
@@ -590,7 +588,7 @@ validation rule catalog, the ART indicators, and one section per service contrac
   version is a new folder, not an edit of the existing one.
 
 ## Hand-written vs generated
-- NEVER edit by hand: docs/indicatori/catalogo/, docs/indicatori/matrice/ and,
+- NEVER edit by hand: docs/indicatori/delibera/ and,
   once they exist (second step), docs/contratti/ and docs/validazione/.
   They are produced by rpsd-tools doc-gen from the bundles in data/ using templates/.
 - To change generated content: change the config (source of truth), re-export the
